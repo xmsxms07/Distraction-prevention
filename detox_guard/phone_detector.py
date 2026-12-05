@@ -7,7 +7,7 @@ from ultralytics import YOLO
 
 
 PHONE_CLASS_ID = 67  # COCO의 cell phone 클래스
-MIN_CONFIDENCE = 0.60
+MIN_CONFIDENCE = 0.25
 
 # 모델을 한 번 불러오고 모든 프레임에서 재사용한다.
 model = YOLO("yolo11n.pt")
@@ -20,7 +20,7 @@ def detect_phone(frame: Optional[np.ndarray]) -> bool:
 
     results = model.predict(
         source=frame,
-        imgsz=960,
+        imgsz=640,
         classes=[PHONE_CLASS_ID],
         conf=MIN_CONFIDENCE,
         verbose=False,

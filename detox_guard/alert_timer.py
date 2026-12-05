@@ -1,5 +1,6 @@
 import time
 import platform
+import threading
 
 # 윈도우 환경에서만 비프음 모듈 로드 (맥/리눅스 실행 시 오류 방지)
 if platform.system() == "Windows":
@@ -28,7 +29,7 @@ class AlertTimer:
             if now - self.last_alert_time >= self.cooldown_sec:
                 self.warning_count += 1
                 self.last_alert_time = now
-                self._play_beep()
+                threading.Thread(target=self._play_beep, daemon=True).start()
                 print(f"[경고 {self.warning_count}회] 집중이 흐트러졌습니다! 자리에 앉아 스마트폰을 치워주세요.")
             return True
         else:
